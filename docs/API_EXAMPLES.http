@@ -1,0 +1,30 @@
+### Basic approval
+POST http://localhost:8080/api/v1/payments
+Content-Type: application/json
+Idempotency-Key: fincore-order-1001
+
+{"orderId":"ORDER-1001","amount":12000.00}
+
+### Retry same key / same data => same payment ID
+POST http://localhost:8080/api/v1/payments
+Content-Type: application/json
+Idempotency-Key: fincore-order-1001
+
+{"orderId":"ORDER-1001","amount":12000.00}
+
+### Simulate timeout AFTER institution approval; returns UNKNOWN, reconcile by payment ID
+POST http://localhost:8080/api/v1/payments
+Content-Type: application/json
+Idempotency-Key: fincore-order-timeout
+
+{"orderId":"ORDER-TIMEOUT","amount":999.99}
+
+### Query unknown status (replace ID)
+POST http://localhost:8080/api/v1/payments/{{paymentId}}/reconcile
+
+### Decline simulation
+POST http://localhost:8080/api/v1/payments
+Content-Type: application/json
+Idempotency-Key: fincore-order-decline
+
+{"orderId":"ORDER-DECLINE","amount":0.13}
