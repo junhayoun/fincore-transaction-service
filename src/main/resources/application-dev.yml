@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/fincore}
+    username: ${DB_USERNAME:fincore}
+    password: ${DB_PASSWORD:local_dev_only}
+  jpa:
+    hibernate:
+      ddl-auto: update # demo only
+fincore:
+  institution:
+    mock-enabled: true

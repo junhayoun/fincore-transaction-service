@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: fincore-transaction-service
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  jpa:
+    open-in-view: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+server:
+  port: ${SERVER_PORT:8080}
+fincore:
+  institution:
+    host: ${INSTITUTION_HOST:127.0.0.1}
+    port: ${INSTITUTION_PORT:19090}
+    read-timeout-ms: ${INSTITUTION_READ_TIMEOUT_MS:1500}
+    connect-timeout-ms: ${INSTITUTION_CONNECT_TIMEOUT_MS:800}
