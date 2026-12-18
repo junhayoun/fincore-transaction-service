@@ -45,7 +45,7 @@ public class PaymentService {
     }
     @Transactional(readOnly=true)
     public List<PaymentResponse> search(PaymentStatus status) {
-        return repository.searchByStatus(status).stream().map(PaymentResponse::from).toList();
+        return repository.searchByStatus(status).stream().map(PaymentMapper::toResponse).toList();
     }
     public PaymentResponse cancel(UUID id) { return tx.cancel(id); }
 }
